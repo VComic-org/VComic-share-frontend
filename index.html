@@ -162,13 +162,43 @@
       // Prefer short keys used by the app; accept long aliases for manual links.
       var sourceKey = params.get("s") || params.get("sourceKey") || params.get("source") || "";
       var comicId = params.get("i") || params.get("comicId") || params.get("id") || "";
-      var title = params.get("t") || params.get("title") || "";
+      // Title is URL-safe Base64 (UTF-8, no padding) — same as the Android app.
+      var titleRaw = params.get("t") || params.get("title") || "";
 
       var statusEl = document.getElementById("status");
       var titleEl = document.getElementById("comicTitle");
       var metaEl = document.getElementById("comicMeta");
       var openBtn = document.getElementById("openBtn");
       var getAppBtn = document.getElementById("getAppBtn");
+
+      /** Decode URL-safe / standard Base64 UTF-8; fall back to plain text (legacy links). */
+      function decodeTitleB64(raw) {
+        if (!raw) return "";
+        try {
+          var s = String(raw).replace(/-/g, "+").replace(/_/g, "/");
+          while (s.length % 4) s += "=";
+          var bin = atob(s);
+          // UTF-8 binary string → JS string
+          var percent = Array.prototype.map
+            .call(bin, function (c) {
+              return "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2);
+            })
+            .join("");
+          return decodeURIComponent(percent);
+        } catch (e) {
+          return raw;
+        }
+      }
+
+      /** Encode title to URL-safe Base64 without padding (matches Android Base64.URL_SAFE|NO_PADDING). */
+      function encodeTitleB64(text) {
+        if (!text) return "";
+        var utf8 = encodeURIComponent(text).replace(/%([0-9A-F]{2})/g, function (_, hex) {
+          return String.fromCharCode(parseInt(hex, 16));
+        });
+        var b64 = btoa(utf8);
+        return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+      }
 
       // Temporary: public download not available yet.
       getAppBtn.addEventListener("click", function () {
@@ -188,6 +218,7 @@
         return;
       }
 
+      var title = decodeTitleB64(titleRaw);
       if (title) {
         titleEl.hidden = false;
         titleEl.textContent = title;
@@ -195,14 +226,14 @@
       metaEl.hidden = false;
       metaEl.textContent = sourceKey + " · " + comicId;
 
-      // Build app deep link: vcomic://comic/{sourceKey}/{comicId}?title=...
+      // Build app deep link: vcomic://comic/{sourceKey}/{comicId}?title={base64url}
       var deep =
         "vcomic://comic/" +
         encodeURIComponent(sourceKey) +
         "/" +
         encodeURIComponent(comicId);
       if (title) {
-        deep += "?title=" + encodeURIComponent(title);
+        deep += "?title=" + encodeURIComponent(encodeTitleB64(title));
       }
 
       openBtn.href = deep;
