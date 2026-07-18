@@ -171,7 +171,7 @@
       var openBtn = document.getElementById("openBtn");
       var getAppBtn = document.getElementById("getAppBtn");
 
-      /** Decode URL-safe / standard Base64 UTF-8; fall back to plain text (legacy links). */
+      /** Decode URL-safe / standard Base64 UTF-8; empty string if invalid. */
       function decodeTitleB64(raw) {
         if (!raw) return "";
         try {
@@ -186,7 +186,7 @@
             .join("");
           return decodeURIComponent(percent);
         } catch (e) {
-          return raw;
+          return "";
         }
       }
 
