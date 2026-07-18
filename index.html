@@ -119,6 +119,21 @@
       line-height: 1.45;
       text-align: center;
     }
+    .notice {
+      margin: 0 0 16px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      text-align: center;
+      color: var(--muted);
+      background: color-mix(in srgb, var(--primary) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent);
+    }
+    .notice strong {
+      color: var(--text);
+      font-weight: 600;
+    }
     .error { color: #b3261e; }
   </style>
 </head>
@@ -130,6 +145,9 @@
     <h1>正在跳转漫画ing</h1>
     <p id="comicTitle" class="title" hidden></p>
     <p id="comicMeta" class="meta" hidden></p>
+    <p class="notice">
+      需使用 <strong>VComic 2.3.0</strong> 及以上版本才支持分享跳转。
+    </p>
     <p id="status" class="status">正在尝试打开应用…</p>
     <a id="openBtn" class="btn btn-primary" href="#">打开 VComic</a>
     <!-- Releases download temporarily disabled (beta). -->
