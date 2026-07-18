@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  VComic adaptive product icon for web (from Android vector drawables).
+  Source of truth:
+    - drawable/ic_launcher_background.xml
+    - drawable/ic_launcher_foreground.xml
+    - colors: ic_launcher_bg #4F46E5, page #FFF, line #C7D2FE, accent #2DD4BF
+  Viewport 108×108 (adaptive icon canvas). Safe zone ≈ center 66dp.
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="108" height="108" viewBox="0 0 108 108"
+     role="img" aria-label="VComic">
+  <!-- Background plate -->
+  <rect width="108" height="108" fill="#4F46E5"/>
+
+  <!-- Left page -->
+  <g id="left_page">
+    <path fill="#FFFFFF"
+          d="M31,38 C31,33.6 34.6,30 39,30 L52.5,30 L52.5,78 L39,78 C34.6,78 31,74.4 31,70 Z"/>
+    <!-- Spine soft face -->
+    <path fill="#000000" fill-opacity="0.08"
+          d="M48.5,32 h4 v44 h-4 Z"/>
+    <!-- Quiet text-side bars -->
+    <path fill="#C7D2FE" fill-opacity="0.7"
+          d="M36,38
+             C36,36.9 36.9,36 38,36
+             h9
+             C48.1,36 49,36.9 49,38
+             v2.2
+             C49,41.3 48.1,42.2 47,42.2
+             H38
+             C36.9,42.2 36,41.3 36,40.2
+             Z
+             M36,46
+             C36,44.9 36.9,44 38,44
+             h7.5
+             C46.6,44 47.5,44.9 47.5,46
+             v2.2
+             C47.5,49.3 46.6,50.2 45.5,50.2
+             H38
+             C36.9,50.2 36,49.3 36,48.2
+             Z
+             M36,54
+             C36,52.9 36.9,52 38,52
+             h9
+             C48.1,52 49,52.9 49,54
+             v2.2
+             C49,57.3 48.1,58.2 47,58.2
+             H38
+             C36.9,58.2 36,57.3 36,56.2
+             Z
+             M36,62
+             C36,60.9 36.9,60 38,60
+             h6
+             C45.1,60 46,60.9 46,62
+             v2.2
+             C46,65.3 45.1,66.2 44,66.2
+             H38
+             C36.9,66.2 36,65.3 36,64.2
+             Z"/>
+    <!-- Soft footer chip -->
+    <path fill="#C7D2FE" fill-opacity="0.45"
+          d="M36,70
+             C36,68.9 36.9,68 38,68
+             h8
+             C47.1,68 48,68.9 48,70
+             v3
+             C48,74.1 47.1,75 46,75
+             H38
+             C36.9,75 36,74.1 36,73
+             Z"/>
+  </g>
+
+  <!-- Right page -->
+  <g id="right_page">
+    <path fill="#FFFFFF"
+          d="M55.5,30 L69,30 C73.4,30 77,33.6 77,38 L77,70 C77,74.4 73.4,78 69,78 L55.5,78 Z"/>
+    <!-- Inner spine shade -->
+    <path fill="#000000" fill-opacity="0.04"
+          d="M55.5,32 h3.5 v44 h-3.5 Z"/>
+    <!-- Comic panel accent -->
+    <path fill="#2DD4BF"
+          d="M61,38
+             C61,36.3 62.3,35 64,35
+             h8
+             C73.7,35 75,36.3 75,38
+             v12
+             C75,51.7 73.7,53 72,53
+             h-8
+             C62.3,53 61,51.7 61,50
+             Z"/>
+    <!-- Secondary content bars -->
+    <path fill="#C7D2FE" fill-opacity="0.55"
+          d="M61,58
+             C61,56.9 61.9,56 63,56
+             h10
+             C74.1,56 75,56.9 75,58
+             v2.5
+             C75,61.6 74.1,62.5 73,62.5
+             H63
+             C61.9,62.5 61,61.6 61,60.5
+             Z
+             M61,66
+             C61,64.9 61.9,64 63,64
+             h7
+             C71.1,64 72,64.9 72,66
+             v2.5
+             C72,69.6 71.1,70.5 70,70.5
+             H63
+             C61.9,70.5 61,69.6 61,68.5
+             Z"/>
+  </g>
+</svg>

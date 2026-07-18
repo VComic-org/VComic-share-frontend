@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Open in VComic</title>
+  <!-- Vector product icon (from Android ic_launcher_background + foreground). -->
+  <link rel="icon" type="image/svg+xml" href="assets/ic_launcher.svg" />
+  <link rel="apple-touch-icon" href="assets/ic_launcher.svg" />
+  <style>
+    :root {
+      --bg: #f7f2ff;
+      --card: #ffffff;
+      --text: #1c1b1f;
+      --muted: #49454f;
+      --primary: #6750a4;
+      --primary-fg: #ffffff;
+      --outline: #cac4d0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141218;
+        --card: #211f26;
+        --text: #e6e1e5;
+        --muted: #cac4d0;
+        --primary: #d0bcff;
+        --primary-fg: #381e72;
+        --outline: #49454f;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Noto Sans SC", sans-serif;
+      background: radial-gradient(1200px 600px at 50% -10%, color-mix(in srgb, var(--primary) 22%, transparent), transparent),
+                  var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .card {
+      width: min(420px, 100%);
+      background: var(--card);
+      border-radius: 20px;
+      padding: 28px 22px 22px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+    }
+    .mark {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 16px;
+      border-radius: 18px; /* soft mask like modern launcher tiles */
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.28);
+      background: #4f46e5; /* ic_launcher_bg */
+    }
+    .mark img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+      text-align: center;
+    }
+    .title {
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 0 0 6px;
+      word-break: break-word;
+    }
+    .meta {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0 0 20px;
+      word-break: break-all;
+    }
+    .status {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0 0 18px;
+      min-height: 1.4em;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 18px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      margin-bottom: 10px;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--outline);
+    }
+    .hint {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+      text-align: center;
+    }
+    .error { color: #b3261e; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="mark">
+      <img src="assets/ic_launcher.svg" width="72" height="72" alt="VComic" />
+    </div>
+    <h1>正在跳转漫画ing</h1>
+    <p id="comicTitle" class="title" hidden></p>
+    <p id="comicMeta" class="meta" hidden></p>
+    <p id="status" class="status">正在尝试打开应用…</p>
+    <a id="openBtn" class="btn btn-primary" href="#">打开 VComic</a>
+    <!-- Releases download temporarily disabled (beta). -->
+    <button type="button" id="getAppBtn" class="btn btn-secondary">获取 / 安装 VComic</button>
+    <p class="hint">
+      若未自动跳转，请点击「打开 VComic」。若提示无法打开，请先安装 VComic 并确保已安装对应漫画源。
+    </p>
+  </main>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      // Prefer short keys used by the app; accept long aliases for manual links.
+      var sourceKey = params.get("s") || params.get("sourceKey") || params.get("source") || "";
+      var comicId = params.get("i") || params.get("comicId") || params.get("id") || "";
+      var title = params.get("t") || params.get("title") || "";
+
+      var statusEl = document.getElementById("status");
+      var titleEl = document.getElementById("comicTitle");
+      var metaEl = document.getElementById("comicMeta");
+      var openBtn = document.getElementById("openBtn");
+      var getAppBtn = document.getElementById("getAppBtn");
+
+      // Temporary: public download not available yet.
+      getAppBtn.addEventListener("click", function () {
+        window.alert("VComic 还在内测中！");
+      });
+
+      function setError(msg) {
+        statusEl.textContent = msg;
+        statusEl.classList.add("error");
+        openBtn.setAttribute("aria-disabled", "true");
+        openBtn.style.opacity = "0.5";
+        openBtn.removeAttribute("href");
+      }
+
+      if (!sourceKey || !comicId) {
+        setError("链接无效：缺少漫画源或漫画 ID。");
+        return;
+      }
+
+      if (title) {
+        titleEl.hidden = false;
+        titleEl.textContent = title;
+      }
+      metaEl.hidden = false;
+      metaEl.textContent = sourceKey + " · " + comicId;
+
+      // Build app deep link: vcomic://comic/{sourceKey}/{comicId}?title=...
+      var deep =
+        "vcomic://comic/" +
+        encodeURIComponent(sourceKey) +
+        "/" +
+        encodeURIComponent(comicId);
+      if (title) {
+        deep += "?title=" + encodeURIComponent(title);
+      }
+
+      openBtn.href = deep;
+
+      function tryOpen() {
+        // Primary: navigate to custom scheme (works when the app is installed).
+        window.location.href = deep;
+      }
+
+      // Auto-attempt shortly after load (social in-app browsers may still block).
+      setTimeout(tryOpen, 80);
+
+      // If still visible, update status (user can tap the button).
+      setTimeout(function () {
+        if (!document.hidden) {
+          statusEl.textContent = "若未自动打开，请点击下方按钮。";
+          statusEl.classList.remove("error");
+        }
+      }, 900);
+
+      openBtn.addEventListener("click", function (e) {
+        // Let the href work; also force assign for stubborn webviews.
+        e.preventDefault();
+        tryOpen();
+      });
+    })();
+  </script>
+</body>
+</html>
