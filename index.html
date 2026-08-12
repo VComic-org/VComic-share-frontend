@@ -150,8 +150,13 @@
     </p>
     <p id="status" class="status">正在尝试打开应用…</p>
     <a id="openBtn" class="btn btn-primary" href="#">打开 VComic</a>
-    <!-- Releases download temporarily disabled (beta). -->
-    <button type="button" id="getAppBtn" class="btn btn-secondary">获取 / 安装 VComic</button>
+    <a
+      id="getAppBtn"
+      class="btn btn-secondary"
+      href="https://github.com/VComic-org/VComic-OTA/tree/main/apks"
+      target="_blank"
+      rel="noopener noreferrer"
+    >获取 / 安装 VComic</a>
     <p class="hint">
       若未自动跳转，请点击「打开 VComic」。若提示无法打开，请先安装 VComic 并确保已安装对应漫画源。
     </p>
@@ -169,7 +174,6 @@
       var titleEl = document.getElementById("comicTitle");
       var metaEl = document.getElementById("comicMeta");
       var openBtn = document.getElementById("openBtn");
-      var getAppBtn = document.getElementById("getAppBtn");
 
       /** Decode URL-safe / standard Base64 UTF-8; empty string if invalid. */
       function decodeTitleB64(raw) {
@@ -199,11 +203,6 @@
         var b64 = btoa(utf8);
         return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
       }
-
-      // Temporary: public download not available yet.
-      getAppBtn.addEventListener("click", function () {
-        window.alert("VComic 还在内测中！");
-      });
 
       function setError(msg) {
         statusEl.textContent = msg;
